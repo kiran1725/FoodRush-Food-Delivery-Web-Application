@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodRush - Sign In to Your Account</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Core Style -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="glass">
+        <div class="container navbar">
+            <a href="index.html" class="logo">
+                <i class="fas fa-bolt logo-icon"></i>
+                <span>Food<span class="text-gradient">Rush</span></span>
+            </a>
+            <div class="nav-actions">
+                <button class="theme-switch btn-icon" aria-label="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="index.html" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Home
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- AUTH CARD -->
+    <main class="auth-page">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h2>Welcome Back!</h2>
+                <p>Login to order your favorite dishes instantly.</p>
+            </div>
+            
+            <form id="login-form" onsubmit="handleLoginSubmit(event)">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" placeholder="example@mail.com" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="••••••••" required>
+                        <i class="fas fa-eye-slash password-toggle" id="password-visibility-toggle"></i>
+                    </div>
+                </div>
+                
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="remember-me"> Remember me
+                    </label>
+                    <a href="#" onclick="showToast('Password reset link sent to your email!', 'info')">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-auth">
+                    Sign In <i class="fas fa-sign-in-alt"></i>
+                </button>
+            </form>
+            
+            <div class="divider">Or Sign In with</div>
+            
+            <div class="social-login-grid">
+                <button class="btn-social" onclick="mockSocialAuth('Google')">
+                    <img src="https://cdnjs.cloudflare.com/ajax/libs/simple-icons/8.8.0/google.svg" alt="Google" style="width: 16px; height: 16px;"> Google
+                </button>
+                <button class="btn-social" onclick="mockSocialAuth('Facebook')">
+                    <i class="fab fa-facebook-f" style="color: #1877f2; font-size: 16px;"></i> Facebook
+                </button>
+            </div>
+            
+            <p class="auth-redirect">Don't have an account? <a href="register.html">Sign Up Now</a></p>
+        </div>
+    </main>
+
+    <!-- Core App JS -->
+    <script src="js/app.js"></script>
+    <!-- Auth Page JS -->
+    <script src="js/auth.js"></script>
+</body>
+</html>

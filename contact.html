@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodRush - Contact Us</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Core Style -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="glass">
+        <div class="container navbar">
+            <a href="index.html" class="logo">
+                <i class="fas fa-bolt logo-icon"></i>
+                <span>Food<span class="text-gradient">Rush</span></span>
+            </a>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About Us</a>
+                <a href="restaurant.html" class="nav-link">Restaurants</a>
+                <a href="contact.html" class="nav-link active">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="theme-switch btn-icon" aria-label="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="cart.html" class="cart-btn btn-icon" aria-label="Shopping Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge" style="display: none;">0</span>
+                </a>
+                <div id="user-nav-action">
+                    <a href="login.html" class="btn btn-primary">Login</a>
+                </div>
+                <div class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE SIDEBAR -->
+    <div class="sidebar-overlay"></div>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="logo">
+                <i class="fas fa-bolt logo-icon"></i>
+                <span>Food<span class="text-gradient">Rush</span></span>
+            </a>
+            <div class="sidebar-close"><i class="fas fa-times"></i></div>
+        </div>
+        <div class="sidebar-menu">
+            <a href="index.html" class="sidebar-link">Home</a>
+            <a href="about.html" class="sidebar-link">About Us</a>
+            <a href="restaurant.html" class="sidebar-link">Restaurants</a>
+            <a href="contact.html" class="sidebar-link active">Contact</a>
+            <a href="terms.html" class="sidebar-link">Terms & Conditions</a>
+        </div>
+    </div>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav class="mobile-bottom-nav">
+        <a href="index.html" class="mobile-nav-item">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="restaurant.html" class="mobile-nav-item">
+            <i class="fas fa-search"></i>
+            <span>Explore</span>
+        </a>
+        <a href="cart.html" class="mobile-nav-item">
+            <i class="fas fa-shopping-bag"></i>
+            <span>Cart</span>
+        </a>
+        <a href="profile.html" class="mobile-nav-item">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <!-- CONTACT GRID LAYOUT -->
+    <main class="container static-page" style="padding-top: 100px;">
+        <div class="contact-grid">
+            <!-- Left Side: Contact Information & Details -->
+            <section class="contact-info-col">
+                <h2>Get in Touch</h2>
+                <p>Have questions, concerns, or feedback? Send us a message and our support partners will respond within 24 hours.</p>
+                
+                <div class="contact-details-list">
+                    <div class="contact-detail-item">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div class="contact-text">
+                            <h4>Phone Support</h4>
+                            <p>+1 (555) 123-4567 (Mon-Fri 9am - 6pm)</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-text">
+                            <h4>Email Enquiries</h4>
+                            <p>support@foodrush.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="contact-text">
+                            <h4>Headquarters</h4>
+                            <p>123 Culinary Drive, Foodie Town, NY 10001</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Side: Contact Feedback Form -->
+            <section class="card">
+                <h3 style="font-size: 20px; margin-bottom: 24px;">Send a Message</h3>
+                <form id="contact-form" onsubmit="handleContactSubmit(event)">
+                    <div class="form-group">
+                        <label for="cont-name">Full Name</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="cont-name" placeholder="John Doe" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="cont-email">Email Address</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="cont-email" placeholder="example@mail.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 24px;">
+                        <label for="cont-msg">Your Message</label>
+                        <textarea id="cont-msg" placeholder="Write your message here..." rows="5" required style="width: 100%; background-color: var(--input-bg); border: 1px solid var(--border-color); border-radius: var(--border-radius-sm); padding: 14px; color: var(--text-primary); font-family: inherit; font-size: 14px; outline: none; transition: var(--transition); resize: none;"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        Submit Message <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </section>
+        </div>
+
+        <!-- FAQ ACCORDION -->
+        <section class="faq-section">
+            <h2 style="font-size: 28px; text-align: center; margin-bottom: 40px;">Frequently Asked Questions</h2>
+            <div class="faq-accordion">
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <span>How fast is delivery?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-body">
+                        <p>Most deliveries take between 25 to 35 minutes depending on the distance between your selected restaurant and delivery address.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <span>Can I cancel my order?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-body">
+                        <p>Yes, orders can be cancelled within 60 seconds of confirmation. Once preparation begins, cancellations are no longer permitted.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <span>Is Cash on Delivery supported?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-body">
+                        <p>Yes, we accept Credit Cards, Debit Cards, UPI, and Cash on Delivery as payment methods during checkout.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 FoodRush. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Core App JS -->
+    <script src="js/app.js"></script>
+    <script>
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            showToast("Your message has been sent successfully!", "success");
+            e.target.reset();
+        }
+
+        function toggleFaq(header) {
+            const item = header.parentElement;
+            const isActive = item.classList.contains('active');
+            
+            // Close all items
+            const items = document.querySelectorAll('.faq-item');
+            items.forEach(i => i.classList.remove('active'));
+
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>

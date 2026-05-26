@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodRush - Live Order Tracking</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Core Style -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Specific Tracking Animations and Layout styles */
+        .tracking-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+            margin-bottom: 60px;
+        }
+        @media (max-width: 991px) {
+            .tracking-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* SVG Map Container */
+        .map-card {
+            position: relative;
+            height: 450px;
+            background-color: var(--bg-card);
+            border-radius: var(--border-radius-md);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+        .map-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            stroke: var(--border-color);
+            fill: var(--bg-primary);
+        }
+        /* Animated Rider Icon */
+        .rider-marker {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            transition: top 1s linear, left 1s linear;
+        }
+        .rider-svg {
+            width: 50px;
+            height: 50px;
+            filter: drop-shadow(0 4px 8px rgba(255, 107, 0, 0.4));
+        }
+        /* Wheels spin and bike bobs */
+        .wheel {
+            animation: spin 1s linear infinite;
+            transform-origin: center;
+        }
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+        .bike-body {
+            animation: bob 0.6s ease-in-out infinite alternate;
+            transform-origin: center;
+        }
+        @keyframes bob {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-2px); }
+        }
+        
+        /* Timeline style */
+        .tracking-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            position: relative;
+            padding-left: 36px;
+        }
+        .tracking-timeline::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            bottom: 10px;
+            width: 2px;
+            background-color: var(--border-color);
+            z-index: 1;
+        }
+        .timeline-step {
+            position: relative;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+        .timeline-bullet {
+            position: absolute;
+            left: -32px;
+            top: 4px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: var(--text-muted);
+            z-index: 2;
+            transition: var(--transition);
+        }
+        .timeline-step.active .timeline-bullet {
+            border-color: var(--primary);
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 0 10px rgba(255, 107, 0, 0.4);
+        }
+        .timeline-step.completed .timeline-bullet {
+            border-color: var(--success);
+            background-color: var(--success);
+            color: white;
+        }
+        .timeline-content h4 {
+            font-size: 15px;
+            margin-bottom: 4px;
+            color: var(--text-primary);
+        }
+        .timeline-content p {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        .timeline-step.active .timeline-content h4 {
+            color: var(--primary);
+        }
+        .timeline-step.completed .timeline-content h4 {
+            color: var(--success);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="glass">
+        <div class="container navbar">
+            <a href="index.html" class="logo">
+                <i class="fas fa-bolt logo-icon"></i>
+                <span>Food<span class="text-gradient">Rush</span></span>
+            </a>
+            <div class="nav-actions">
+                <button class="theme-switch btn-icon" aria-label="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="profile.html" class="btn btn-secondary">
+                    <i class="fas fa-history"></i> My Orders
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav class="mobile-bottom-nav">
+        <a href="index.html" class="mobile-nav-item">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="restaurant.html" class="mobile-nav-item">
+            <i class="fas fa-search"></i>
+            <span>Explore</span>
+        </a>
+        <a href="cart.html" class="mobile-nav-item">
+            <i class="fas fa-shopping-bag"></i>
+            <span>Cart</span>
+        </a>
+        <a href="profile.html" class="mobile-nav-item active">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <!-- TRACKING LAYOUT -->
+    <main class="container static-page" style="padding-top: 100px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px;">
+            <div>
+                <h1 style="font-size: 32px; margin-bottom: 4px;">Track Your Order</h1>
+                <p style="color: var(--text-secondary);">Order ID: <strong id="tracking-order-id" style="color: var(--text-primary);">FR-XXXXXX</strong></p>
+            </div>
+            <div class="glass" style="padding: 12px 24px; border-radius: var(--border-radius-md); text-align: right; border: 1px solid var(--border-color);">
+                <span style="font-size: 12px; color: var(--text-secondary); display: block; font-weight: 500;">ESTIMATED DELIVERY</span>
+                <strong id="tracking-eta" style="font-size: 20px; color: var(--primary);">⚡ 25 - 30 Mins</strong>
+            </div>
+        </div>
+
+        <div class="tracking-grid">
+            <!-- Left Side: Animated SVG Map -->
+            <div class="map-card" id="map-container">
+                <!-- SVG map roads grid -->
+                <svg class="map-bg" viewBox="0 0 800 450">
+                    <!-- Grid background -->
+                    <defs>
+                        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                            <rect width="40" height="40" fill="none" />
+                            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(0,0,0,0.03)" stroke-width="1" />
+                        </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#grid)" />
+                    
+                    <!-- Route Paths -->
+                    <path id="route-path" d="M 120 320 L 250 320 L 250 180 L 450 180 L 450 290 L 680 290" fill="none" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/>
+                    <path id="route-progress" d="M 120 320 L 250 320 L 250 180 L 450 180 L 450 290 L 680 290" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round" stroke-dasharray="800" stroke-dashoffset="800" style="transition: stroke-dashoffset 1s linear;"/>
+
+                    <!-- Restaurant Marker -->
+                    <circle cx="120" cy="320" r="14" fill="#10b981" />
+                    <text x="120" y="325" fill="white" font-size="10" font-weight="bold" text-anchor="middle">R</text>
+                    <text x="120" y="348" fill="var(--text-secondary)" font-size="12" font-weight="600" text-anchor="middle">Kitchen</text>
+
+                    <!-- Customer Marker -->
+                    <circle cx="680" cy="290" r="14" fill="#ef4444" />
+                    <text x="680" y="295" fill="white" font-size="10" font-weight="bold" text-anchor="middle">H</text>
+                    <text x="680" y="318" fill="var(--text-secondary)" font-size="12" font-weight="600" text-anchor="middle">Home</text>
+                </svg>
+
+                <!-- Rider Moving Icon Overlay -->
+                <div class="rider-marker" id="rider-marker-el" style="left: 120px; top: 320px;">
+                    <svg class="rider-svg" viewBox="0 0 64 64">
+                        <g class="bike-body">
+                            <!-- Motor Bike Frame outline -->
+                            <rect x="18" y="22" width="28" height="12" rx="4" fill="var(--primary)"/>
+                            <circle cx="20" cy="40" r="8" class="wheel" fill="#333" stroke="#fff" stroke-width="2"/>
+                            <circle cx="44" cy="40" r="8" class="wheel" fill="#333" stroke="#fff" stroke-width="2"/>
+                            <!-- Rider Box -->
+                            <rect x="8" y="14" width="12" height="14" rx="2" fill="#ffcc00"/>
+                            <text x="14" y="24" fill="#333" font-size="8" font-weight="bold" text-anchor="middle">FR</text>
+                            <!-- Handle -->
+                            <path d="M 40 22 L 44 14" stroke="#555" stroke-width="3" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Right Side: Status Timeline & Driver details -->
+            <div style="display: flex; flex-direction: column; gap: 30px;">
+                <!-- Rider profile card -->
+                <div class="card" style="display: flex; gap: 16px; align-items: center; padding: 20px; border-radius: var(--border-radius-md);">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" alt="Rider Profile" style="width: 56px; height: 56px; border-radius: 50%; object-fit: cover;">
+                    <div style="flex: 1;">
+                        <h4 style="font-size: 15px; margin-bottom: 2px;">Ramesh Kumar</h4>
+                        <p style="font-size: 11px; color: var(--text-secondary);"><i class="fas fa-star" style="color: var(--warning);"></i> 4.9 (250+ deliveries)</p>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <a href="tel:+919876543210" class="btn-icon" style="background-color: var(--bg-primary); width: 36px; height: 36px;" onclick="showToast('Calling Rider Ramesh Kumar...', 'info')">
+                            <i class="fas fa-phone-alt"></i>
+                        </a>
+                        <button class="btn-icon" style="background-color: var(--bg-primary); width: 36px; height: 36px;" onclick="openChatMock()">
+                            <i class="fas fa-comment-alt"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Timeline Steps -->
+                <div class="card" style="padding: 24px; border-radius: var(--border-radius-md);">
+                    <h3 style="font-size: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">Delivery Ticker</h3>
+                    <div class="tracking-timeline">
+                        <!-- Step 1 -->
+                        <div class="timeline-step completed" id="step-confirmed">
+                            <div class="timeline-bullet"><i class="fas fa-check"></i></div>
+                            <div class="timeline-content">
+                                <h4>Order Confirmed</h4>
+                                <p id="time-confirmed">Order received by the restaurant</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="timeline-step" id="step-preparing">
+                            <div class="timeline-bullet"><i class="fas fa-fire"></i></div>
+                            <div class="timeline-content">
+                                <h4>Kitchen Preparing</h4>
+                                <p id="time-preparing">Chef partner is baking/cooking your meal</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="timeline-step" id="step-pickedup">
+                            <div class="timeline-bullet"><i class="fas fa-box"></i></div>
+                            <div class="timeline-content">
+                                <h4>Picked Up</h4>
+                                <p id="time-pickedup">Rider has picked up from restaurant</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="timeline-step" id="step-ontheway">
+                            <div class="timeline-bullet"><i class="fas fa-motorcycle"></i></div>
+                            <div class="timeline-content">
+                                <h4>On The Way</h4>
+                                <p id="time-ontheway">Delivery hero is riding towards your home</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 5 -->
+                        <div class="timeline-step" id="step-delivered">
+                            <div class="timeline-bullet"><i class="fas fa-home"></i></div>
+                            <div class="timeline-content">
+                                <h4>Delivered</h4>
+                                <p id="time-delivered">Happiness delivered at your doorstep!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 FoodRush. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Core App JS -->
+    <script src="js/app.js"></script>
+    <!-- Tracking Controller JS -->
+    <script src="js/tracking.js"></script>
+</body>
+</html>

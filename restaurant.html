@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodRush - Restaurant Menu</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Core Style -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="glass">
+        <div class="container navbar">
+            <a href="index.html" class="logo">
+                <i class="fas fa-bolt logo-icon"></i>
+                <span>Food<span class="text-gradient">Rush</span></span>
+            </a>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About Us</a>
+                <a href="restaurant.html" class="nav-link active">Restaurants</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="theme-switch btn-icon" aria-label="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="cart.html" class="cart-btn btn-icon" aria-label="Shopping Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge" style="display: none;">0</span>
+                </a>
+                <div id="user-nav-action">
+                    <a href="login.html" class="btn btn-primary">Login</a>
+                </div>
+                <div class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE SIDEBAR -->
+    <div class="sidebar-overlay"></div>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="logo">
+                <i class="fas fa-bolt logo-icon"></i>
+                <span>Food<span class="text-gradient">Rush</span></span>
+            </a>
+            <div class="sidebar-close"><i class="fas fa-times"></i></div>
+        </div>
+        <div class="sidebar-menu">
+            <a href="index.html" class="sidebar-link">Home</a>
+            <a href="about.html" class="sidebar-link">About Us</a>
+            <a href="restaurant.html" class="sidebar-link">Restaurants</a>
+            <a href="contact.html" class="sidebar-link">Contact</a>
+            <a href="terms.html" class="sidebar-link">Terms & Conditions</a>
+            <div id="mobile-user-nav-action">
+                <a href="login.html" class="sidebar-link">Login / Register</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav class="mobile-bottom-nav">
+        <a href="index.html" class="mobile-nav-item">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="restaurant.html" class="mobile-nav-item active">
+            <i class="fas fa-search"></i>
+            <span>Explore</span>
+        </a>
+        <a href="cart.html" class="mobile-nav-item">
+            <i class="fas fa-shopping-bag"></i>
+            <span>Cart</span>
+            <span class="mobile-nav-badge cart-badge" style="display: none;">0</span>
+        </a>
+        <a href="profile.html" class="mobile-nav-item">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <!-- RESTAURANT HERO BANNER -->
+    <section class="restaurant-banner" id="restaurant-hero-banner" style="background-image: url('https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=1200&q=80');">
+        <div class="container banner-info">
+            <div class="banner-content">
+                <div class="banner-text">
+                    <h1 id="restaurant-name">Pizza Bella</h1>
+                    <p id="restaurant-cuisines">Italian, Pizzas, Pasta</p>
+                </div>
+                <div class="banner-stats">
+                    <div class="stat-box">
+                        <span id="restaurant-rating-lbl"><i class="fas fa-star" style="color: var(--primary);"></i> 4.8</span>
+                        <strong id="restaurant-reviews-count">1.2k+ reviews</strong>
+                    </div>
+                    <div class="stat-box">
+                        <span>⚡ Delivery</span>
+                        <strong id="restaurant-time">25 mins</strong>
+                    </div>
+                    <div class="stat-box">
+                        <span>Cost</span>
+                        <strong id="restaurant-price-two">$30 for two</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OFFER ZONE BANNER -->
+    <section class="container" style="margin-top: 24px;">
+        <div class="card glass" style="display: flex; flex-direction: row; gap: 16px; align-items: center; padding: 16px 24px; border-radius: var(--border-radius-sm);">
+            <div style="font-size: 24px; color: var(--primary);"><i class="fas fa-percentage"></i></div>
+            <div>
+                <h4 style="font-size: 14px;">Available Offers</h4>
+                <p style="font-size: 12px; color: var(--text-secondary);" id="restaurant-promo-text">Get 50% cashback up to $10 on your first order. Use code: FOODRUSH50</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESTAURANT MENU SECTION -->
+    <main class="container restaurant-layout">
+        <!-- Sidebar Tabs -->
+        <aside class="menu-sidebar">
+            <div class="menu-tabs-list" id="menu-tabs-container">
+                <!-- Tabs dynamically rendered -->
+            </div>
+        </aside>
+
+        <!-- Menu Dishes Content -->
+        <section class="menu-items-col">
+            <h2 class="restaurant-menu-title" id="active-category-title">Menu Dishes</h2>
+            <div id="menu-items-container">
+                <!-- Dishes dynamically rendered -->
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col-info">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-bolt logo-icon"></i>
+                    <span>Food<span class="text-gradient">Rush</span></span>
+                </a>
+                <p>Delivering Happiness at Your Doorstep since 2026. Bringing the finest cuisines straight to your dynamic lifestyle.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <div class="footer-links">
+                    <a href="index.html" class="footer-link">Home</a>
+                    <a href="about.html" class="footer-link">About Us</a>
+                    <a href="restaurant.html" class="footer-link">Restaurants</a>
+                    <a href="contact.html" class="footer-link">Contact Us</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Legal Info</h4>
+                <div class="footer-links">
+                    <a href="terms.html" class="footer-link">Terms & Conditions</a>
+                    <a href="terms.html#privacy" class="footer-link">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 FoodRush. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Core App JS -->
+    <script src="js/app.js"></script>
+    <!-- Restaurant Details JS -->
+    <script src="js/restaurant.js"></script>
+</body>
+</html>

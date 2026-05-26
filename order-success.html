@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodRush - Order Success!</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Core Style -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Succes Confetti CSS styles */
+        .confetti-particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            top: -10px;
+            animation: fall linear forwards;
+            pointer-events: none;
+            z-index: 99;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="glass">
+        <div class="container navbar">
+            <a href="index.html" class="logo">
+                <i class="fas fa-bolt logo-icon"></i>
+                <span>Food<span class="text-gradient">Rush</span></span>
+            </a>
+            <div class="nav-actions">
+                <button class="theme-switch btn-icon" aria-label="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="index.html" class="btn btn-secondary">
+                    <i class="fas fa-home"></i> Home
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav class="mobile-bottom-nav">
+        <a href="index.html" class="mobile-nav-item active">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="restaurant.html" class="mobile-nav-item">
+            <i class="fas fa-search"></i>
+            <span>Explore</span>
+        </a>
+        <a href="cart.html" class="mobile-nav-item">
+            <i class="fas fa-shopping-bag"></i>
+            <span>Cart</span>
+        </a>
+        <a href="profile.html" class="mobile-nav-item">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <!-- SUCCESS MESSAGE VIEW -->
+    <main class="container static-page" style="padding-top: 110px;">
+        <div class="success-wrapper">
+            <div class="success-icon-container">
+                <div class="success-icon-bg"></div>
+                <div class="success-icon"><i class="fas fa-check"></i></div>
+            </div>
+            
+            <h1>Order Placed Successfully!</h1>
+            <p>Thank you for ordering from FoodRush. Your order has been registered and is being prepared with premium care by our chef partners.</p>
+            
+            <div class="order-summary-box card">
+                <h3>Order Summary Details</h3>
+                <div style="display: flex; flex-direction: column; gap: 14px;">
+                    <div style="display: flex; justify-content: space-between; font-size: 14px;">
+                        <span style="color: var(--text-secondary);">Order ID</span>
+                        <strong id="success-order-id">FR-284915</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 14px;">
+                        <span style="color: var(--text-secondary);">Amount Paid</span>
+                        <strong id="success-order-amount" class="text-gradient">₹0</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 14px;">
+                        <span style="color: var(--text-secondary);">Estimated Delivery</span>
+                        <strong style="color: var(--primary);" id="success-order-time">⚡ 25 - 30 Mins</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 14px; border-top: 1px solid var(--border-color); padding-top: 14px; align-items: flex-start;">
+                        <span style="color: var(--text-secondary);">Delivery Address</span>
+                        <span style="font-weight: 600; text-align: right; max-width: 60%; font-size: 13px;" id="success-order-address">123 Main St, Apartment 4B</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="success-actions" style="display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%;">
+                <a id="success-track-btn" href="tracking.html" class="btn btn-primary" style="background: linear-gradient(135deg, #ff6b00, #ff3300); color: white; padding: 14px 32px; font-weight: 700; width: 100%; max-width: 320px; box-shadow: 0 4px 15px rgba(255, 107, 0, 0.3);">
+                    Track Your Order ⚡
+                </a>
+                <div style="display: flex; gap: 12px; width: 100%; max-width: 320px; justify-content: center;">
+                    <a href="profile.html" class="btn btn-secondary" style="flex: 1; padding: 10px;">
+                        <i class="fas fa-history"></i> Orders
+                    </a>
+                    <a href="index.html" class="btn btn-secondary" style="flex: 1; padding: 10px;">
+                        Home <i class="fas fa-home"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 FoodRush. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Core App JS -->
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Read success info
+            const successDataStr = sessionStorage.getItem('foodrush_success_order');
+            if (successDataStr) {
+                const s = JSON.parse(successDataStr);
+                document.getElementById('success-order-id').innerText = s.id;
+                document.getElementById('success-order-amount').innerText = s.amount;
+                document.getElementById('success-order-time').innerText = `⚡ ${s.deliveryTime}`;
+                document.getElementById('success-order-address').innerText = s.address;
+                
+                // Dynamically set href parameter for order id
+                const trackBtn = document.getElementById('success-track-btn');
+                if (trackBtn) {
+                    trackBtn.href = `tracking.html?id=${s.id}`;
+                }
+                
+                // Clear success storage so it doesn't linger
+                sessionStorage.removeItem('foodrush_success_order');
+            }
+
+            // Confetti Trigger
+            spawnConfetti();
+        });
+
+        function spawnConfetti() {
+            const colors = ['#ff6b00', '#ff3300', '#10b981', '#3b82f6', '#f59e0b', '#ec4899'];
+            const container = document.body;
+            
+            for (let i = 0; i < 80; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti-particle';
+                
+                // Randomized settings
+                const randColor = colors[Math.floor(Math.random() * colors.length)];
+                const randLeft = Math.random() * 100; // viewport width %
+                const randSize = Math.random() * 8 + 6; // width/height px
+                const randDuration = Math.random() * 3 + 2; // seconds
+                const randDelay = Math.random() * 2; // seconds delay
+
+                confetti.style.backgroundColor = randColor;
+                confetti.style.left = randLeft + 'vw';
+                confetti.style.width = randSize + 'px';
+                confetti.style.height = randSize + 'px';
+                confetti.style.animationDuration = randDuration + 's';
+                confetti.style.animationDelay = randDelay + 's';
+
+                container.appendChild(confetti);
+
+                // Garbage collect particle
+                setTimeout(() => {
+                    confetti.remove();
+                }, (randDuration + randDelay) * 1000);
+            }
+        }
+    </script>
+</body>
+</html>

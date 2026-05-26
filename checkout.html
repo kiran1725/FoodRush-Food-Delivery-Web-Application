@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodRush - Secure Checkout</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Core Style -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="glass">
+        <div class="container navbar">
+            <a href="index.html" class="logo">
+                <i class="fas fa-bolt logo-icon"></i>
+                <span>Food<span class="text-gradient">Rush</span></span>
+            </a>
+            <div class="nav-actions">
+                <button class="theme-switch btn-icon" aria-label="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="cart.html" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Cart
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav class="mobile-bottom-nav">
+        <a href="index.html" class="mobile-nav-item">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="restaurant.html" class="mobile-nav-item">
+            <i class="fas fa-search"></i>
+            <span>Explore</span>
+        </a>
+        <a href="cart.html" class="mobile-nav-item active">
+            <i class="fas fa-shopping-bag"></i>
+            <span>Cart</span>
+        </a>
+        <a href="profile.html" class="mobile-nav-item">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <!-- CHECKOUT MAIN LAYOUT -->
+    <main class="container static-page" style="padding-top: 100px;">
+        <h1 style="font-size: 32px; margin-bottom: 24px;">Checkout</h1>
+
+        <div class="checkout-layout">
+            <!-- Left Side Details: Addresses & Payments -->
+            <section class="checkout-details-col">
+                <!-- Delivery Addresses -->
+                <div class="card" style="margin-bottom: 30px;">
+                    <h3 class="checkout-section-title"><i class="fas fa-map-marker-alt"></i> Select Delivery Address</h3>
+                    <div class="address-card-grid">
+                        <div class="address-card active" onclick="selectAddress(this, 'home')">
+                            <h4><i class="fas fa-home"></i> Home Address</h4>
+                            <p>John Doe</p>
+                            <p>123 Main Street, Apartment 4B</p>
+                            <p>New York, NY 10001</p>
+                            <p>Phone: +1 987-654-3210</p>
+                        </div>
+                        <div class="address-card" onclick="selectAddress(this, 'work')">
+                            <h4><i class="fas fa-briefcase"></i> Work Address</h4>
+                            <p>John Doe</p>
+                            <p>456 Corporate Blvd, Suite 100</p>
+                            <p>New York, NY 10022</p>
+                            <p>Phone: +1 987-654-3210</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delivery Partner Tipping Card (Swiggy style) -->
+                <div class="card" style="margin-bottom: 30px;">
+                    <h3 class="checkout-section-title"><i class="fas fa-heart" style="color: #ff3300;"></i> Tip Your Delivery Partner</h3>
+                    <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 16px; line-height: 1.5;">
+                        Support our delivery heroes who bring happiness to your door! 100% of this tip goes directly to their bank account.
+                    </p>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button class="btn btn-secondary tip-btn" id="btn-tip-20" style="padding: 10px 18px; font-size: 13px;" onclick="addTip(20)">+ ₹20</button>
+                        <button class="btn btn-secondary tip-btn" id="btn-tip-30" style="padding: 10px 18px; font-size: 13px;" onclick="addTip(30)">+ ₹30</button>
+                        <button class="btn btn-secondary tip-btn" id="btn-tip-50" style="padding: 10px 18px; font-size: 13px;" onclick="addTip(50)">+ ₹50</button>
+                        <button class="btn btn-secondary tip-btn active" id="btn-tip-0" style="padding: 10px 18px; font-size: 13px; border-color: var(--primary);" onclick="addTip(0)">No Tip</button>
+                    </div>
+                    <small id="tip-msg" style="display: block; margin-top: 12px; font-size: 12px; color: var(--success); font-weight: 600;"></small>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="card">
+                    <h3 class="checkout-section-title"><i class="fas fa-credit-card"></i> Choose Payment Method</h3>
+                    <div class="payment-methods">
+                        
+                        <!-- COD Option -->
+                        <div class="payment-option active" onclick="selectPayment(this, 'cod')">
+                            <input type="radio" name="paymethod" id="pay-cod" checked>
+                            <i class="fas fa-money-bill-wave"></i>
+                            <div>
+                                <strong>Cash on Delivery</strong>
+                                <p style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">Pay with cash or card upon delivery arrival.</p>
+                            </div>
+                        </div>
+
+                        <!-- UPI Option -->
+                        <div class="payment-option" onclick="selectPayment(this, 'upi')">
+                            <input type="radio" name="paymethod" id="pay-upi">
+                            <i class="fas fa-mobile-alt"></i>
+                            <div style="flex: 1;">
+                                <strong>UPI Payment (GooglePay, PhonePe, Paytm)</strong>
+                                <div class="payment-details" id="upi-details-box">
+                                    <div class="form-group" style="margin-top: 12px; margin-bottom: 0;">
+                                        <label for="upi-vpa" style="font-size: 12px;">Enter UPI ID (VPA)</label>
+                                        <div class="input-wrapper" style="max-width: 320px;">
+                                            <i class="fas fa-at"></i>
+                                            <input type="text" id="upi-vpa" placeholder="username@bank" style="padding: 10px 10px 10px 44px; font-size: 13px;">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Credit Card Option -->
+                        <div class="payment-option" onclick="selectPayment(this, 'card')">
+                            <input type="radio" name="paymethod" id="pay-card">
+                            <i class="fas fa-credit-card"></i>
+                            <div style="flex: 1;">
+                                <strong>Credit / Debit Card</strong>
+                                <div class="payment-details" id="card-details-box">
+                                    <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 12px;">
+                                        <div class="form-group" style="margin-bottom: 0;">
+                                            <label for="card-num" style="font-size: 12px;">Card Number</label>
+                                            <div class="input-wrapper">
+                                                <i class="fas fa-credit-card"></i>
+                                                <input type="text" id="card-num" placeholder="xxxx xxxx xxxx xxxx" maxlength="19" style="padding: 10px 10px 10px 44px; font-size: 13px;">
+                                            </div>
+                                        </div>
+                                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                            <div class="form-group" style="margin-bottom: 0;">
+                                                <label for="card-expiry" style="font-size: 12px;">Expiry Date</label>
+                                                <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5" style="width: 100%; background-color: var(--input-bg); border: 1px solid var(--border-color); border-radius: var(--border-radius-sm); padding: 10px; font-size: 13px; color: var(--text-primary);">
+                                            </div>
+                                            <div class="form-group" style="margin-bottom: 0;">
+                                                <label for="card-cvv" style="font-size: 12px;">CVV</label>
+                                                <input type="password" id="card-cvv" placeholder="•••" maxlength="3" style="width: 100%; background-color: var(--input-bg); border: 1px solid var(--border-color); border-radius: var(--border-radius-sm); padding: 10px; font-size: 13px; color: var(--text-primary);">
+                                            </div>
+                                        </div>
+                                        <div class="form-group" style="margin-bottom: 0;">
+                                            <label for="card-name" style="font-size: 12px;">Cardholder Name</label>
+                                            <input type="text" id="card-name" placeholder="John Doe" style="width: 100%; background-color: var(--input-bg); border: 1px solid var(--border-color); border-radius: var(--border-radius-sm); padding: 10px; font-size: 13px; color: var(--text-primary);">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Side: Order Review & Pricing -->
+            <aside>
+                <div class="card summary-card">
+                    <h3 style="font-size: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">Review Order</h3>
+                    
+                    <!-- Items List Summary -->
+                    <div id="checkout-items-summary" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; border-bottom: 1px dashed var(--border-color); padding-bottom: 16px;">
+                        <!-- Injected dynamically -->
+                    </div>
+
+                    <!-- Pricing details -->
+                    <div class="summary-row">
+                        <span>Items Subtotal</span>
+                        <span id="check-subtotal">₹0</span>
+                    </div>
+                    
+                    <div class="summary-row">
+                        <span>Delivery Fee</span>
+                        <span id="check-delivery">₹0</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Platform Fee</span>
+                        <span id="check-platform">₹5</span>
+                    </div>
+
+                    <div class="summary-row" id="check-tip-row" style="display: none; color: var(--primary); font-weight: 500;">
+                        <span>Driver Tip</span>
+                        <span id="check-tip">₹0</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Taxes & GST (5%)</span>
+                        <span id="check-taxes">₹0</span>
+                    </div>
+
+                    <div class="summary-row" id="check-discount-row" style="display: none; color: var(--success); font-weight: 500;">
+                        <span>Discount Applied</span>
+                        <span id="check-discount">-₹0</span>
+                    </div>
+
+                    <div class="summary-row total">
+                        <span>To Pay</span>
+                        <span id="check-grandtotal">₹0</span>
+                    </div>
+
+                    <p style="font-size: 12px; color: var(--text-secondary); text-align: center; margin-bottom: 20px;">
+                        <i class="fas fa-shipping-fast" style="color: var(--primary);"></i> Estimated Delivery: <strong>25 - 30 Mins</strong>
+                    </p>
+
+                    <button class="btn btn-primary btn-checkout" onclick="placeOrderSubmit()">
+                        Place Order <i class="fas fa-check-circle"></i>
+                    </button>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 FoodRush. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Core App JS -->
+    <script src="js/app.js"></script>
+    <!-- Checkout Controller JS -->
+    <script src="js/checkout.js"></script>
+</body>
+</html>
